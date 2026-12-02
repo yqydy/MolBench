@@ -371,17 +371,47 @@ input[type="checkbox"] {{
   color: var(--mb-muted) !important;
 }}
 
-/* ---------- 文件选择 ---------- */
-.mb-upload {{
-  display: inline-flex;
-  align-items: center;
+/* ---------- 文件选择：贴在路径输入框右侧 ---------- */
+.mb-path-field {{
+  position: relative;
+  display: block;
 }}
 
-.mb-upload .btn {{ cursor: pointer; }}
-.mb-upload:hover .btn-secondary {{
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+.mb-upload--inline {{
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: block;
+  width: max-content;
+  max-width: 110px;
+  z-index: 2;
 }}
+
+.mb-upload__label {{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: var(--mb-radius-pill);
+  background: rgba(0,113,227,0.10);
+  color: var(--mb-blue);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--mb-dur) var(--mb-ease),
+              color var(--mb-dur) var(--mb-ease);
+}}
+
+.mb-upload--inline:hover .mb-upload__label {{
+  background: rgba(0,113,227,0.18);
+  color: var(--mb-blue-hover);
+}}
+
+.mb-upload--inline:active .mb-upload__label {{ transform: scale(0.96); }}
 
 /* ---------- 表格 ---------- */
 .mb-table {{ width: 100%; border-collapse: collapse; font-size: 14px; }}

@@ -56,46 +56,33 @@ def _field(label: str, control: Any) -> html.Div:
 
 
 def _form_card() -> html.Div:
-    """左侧表单卡片：选择文件、路径、列名、角色、标签与两个动作按钮。"""
+    """左侧表单卡片：路径（内嵌选择按钮）、列名、角色、标签与两个动作按钮。"""
     body = html.Div(
         [
-            html.Div(
-                [
-                    dcc.Upload(
-                        id="imp-upload",
-                        children=html.Button(
-                            "选择本机文件…",
-                            className="btn btn-secondary",
-                            type="button",
-                        ),
-                        multiple=False,
-                        max_size=100 * 1024 * 1024,
-                        className="mb-upload",
-                    ),
-                    html.Span(
-                        "选完后会自动填入下方路径，也可以直接粘贴本机路径",
-                        style=muted_style(),
-                    ),
-                ],
-                style={
-                    "display": "flex",
-                    "alignItems": "center",
-                    "gap": "12px",
-                    "marginBottom": "12px",
-                    "flexWrap": "wrap",
-                },
-            ),
-            html.Div(id="imp-upload-note", style={"marginBottom": "12px"}),
             _field(
                 "文件路径（本机路径）",
-                dcc.Input(
-                    id="imp-path",
-                    type="text",
-                    debounce=True,
-                    placeholder="data/molbench/samples/model_a_good.txt",
-                    style=input_style(),
+                html.Div(
+                    [
+                        dcc.Input(
+                            id="imp-path",
+                            type="text",
+                            debounce=True,
+                            placeholder="data/molbench/samples/model_a_good.txt",
+                            style={**input_style(), "paddingRight": "104px"},
+                        ),
+                        dcc.Upload(
+                            id="imp-upload",
+                            children=html.Span("选择文件", className="mb-upload__label"),
+                            multiple=False,
+                            max_size=100 * 1024 * 1024,
+                            className="mb-upload mb-upload--inline",
+                        ),
+                    ],
+                    className="mb-path-field",
                 ),
             ),
+            html.Div(id="imp-upload-note", style={"marginTop": "-8px",
+                                                 "marginBottom": "16px"}),
             _field(
                 "SMILES 列名（可选）",
                 dcc.Input(

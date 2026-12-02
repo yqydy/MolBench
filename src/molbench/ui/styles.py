@@ -88,6 +88,8 @@ html, body {{
 
 /* ---------- 卡片 ---------- */
 .mb-card {{
+  position: relative;
+  z-index: 0;
   background: var(--mb-white);
   border-radius: var(--mb-radius-card);
   padding: {THEME["card_padding"]};
@@ -95,12 +97,23 @@ html, body {{
   box-shadow: var(--mb-shadow-card);
   transition: transform var(--mb-dur) var(--mb-ease),
               box-shadow var(--mb-dur) var(--mb-ease);
-  will-change: transform;
 }}
 
+/* 悬停时抬升，但要盖住后面的兄弟卡片，否则下拉菜单会被下一张卡覆盖 */
 .mb-card:hover {{
   transform: translateY(-4px);
   box-shadow: var(--mb-shadow-hover);
+  z-index: 10;
+}}
+
+/* 卡片内有控件聚焦（下拉展开/输入中）时优先级最高，保证弹层在上 */
+.mb-card:focus-within {{
+  z-index: 20;
+}}
+
+/* 兜底：部分浏览器点击后焦点不在卡片内，用 :has 直接看下拉是否展开 */
+.mb-card:has(.Select.is-open) {{
+  z-index: 30;
 }}
 
 .mb-card__title {{
@@ -247,7 +260,14 @@ input::placeholder, textarea::placeholder {{ color: var(--mb-muted); opacity: 1;
   margin-top: 6px;
   font-size: 15px;
   background: var(--mb-white) !important;
+  position: absolute;
+  z-index: 3000;
 }}
+
+/* 展开时把整个下拉容器抬到兄弟元素之上（含卡片的层叠上下文） */
+.Select.is-open {{ z-index: 3001; }}
+.Select-menu-outer .VirtualizedSelectOption {{ padding: 10px 16px; }}
+.Select-menu-outer .VirtualizedSelectFocusedOption {{ background: rgba(0,113,227,0.08); }}
 
 .Select-option.is-focused {{ background: rgba(0,113,227,0.08) !important; }}
 .Select-option.is-selected {{ background: rgba(0,113,227,0.14) !important; color: var(--mb-text) !important; }}
@@ -262,7 +282,13 @@ input[type="checkbox"] {{
 }}
 
 /* ---------- Tab：分段控件 ---------- */
-.mb-tabs {{ border: none !important; }}
+.mb-tabs {{ border: none !important; overflow: visible !important; }}
+
+/* Tab 容器与内容区不能裁切子元素的弹层（下拉菜单会超出卡片） */
+.mb-tabs .tab-container,
+.mb-tabs .tab-content,
+.mb-shell,
+.mb-card {{ overflow: visible; }}
 
 .mb-tabs .tab-container {{
   display: flex;

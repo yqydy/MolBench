@@ -1,0 +1,410 @@
+"""styles.py —— 全局 CSS（Apple 风格）
+
+Dash 的内联样式表达不了 :hover / :focus / transition，因此把动效与状态
+集中在这里，组件只负责挂 class。令牌与 theme.py 保持一致。
+
+对应：design.md「Components」「Do's and Don'ts」。
+"""
+
+from __future__ import annotations
+
+from molbench.ui.theme import THEME
+
+GLOBAL_CSS = f"""
+:root {{
+  --mb-black: {THEME["black"]};
+  --mb-grey: {THEME["bg"]};
+  --mb-white: {THEME["surface"]};
+  --mb-blue: {THEME["primary"]};
+  --mb-blue-hover: {THEME["primary_hover"]};
+  --mb-text: {THEME["text"]};
+  --mb-muted: {THEME["muted"]};
+  --mb-green: {THEME["success"]};
+  --mb-red: {THEME["danger"]};
+  --mb-radius-card: {THEME["radius"]};
+  --mb-radius-input: {THEME["radius_sm"]};
+  --mb-radius-pill: {THEME["radius_pill"]};
+  --mb-shadow-card: {THEME["shadow"]};
+  --mb-shadow-hover: {THEME["shadow_hover"]};
+  --mb-shadow-btn: {THEME["shadow_btn"]};
+  --mb-ease: {THEME["ease"]};
+  --mb-dur: {THEME["dur"]};
+}}
+
+* {{ box-sizing: border-box; }}
+
+html, body {{
+  margin: 0;
+  padding: 0;
+  background: var(--mb-grey);
+  color: var(--mb-text);
+  font-family: {THEME["font"]};
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}}
+
+::selection {{ background: rgba(0,113,227,0.18); }}
+
+/* ---------- 导航：48px 毛玻璃 ---------- */
+.mb-nav {{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 48px;
+  padding: 0 24px;
+  background: rgba(255,255,255,0.80);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}}
+
+.mb-brand__title {{
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--mb-text);
+  line-height: 1.2;
+}}
+
+.mb-brand__sub {{
+  font-size: 12px;
+  color: var(--mb-muted);
+  letter-spacing: 0.01em;
+}}
+
+/* ---------- 内容容器：1080 ---------- */
+.mb-shell {{
+  max-width: {THEME["page_max"]};
+  margin: 0 auto;
+  padding: 32px 24px 0;
+}}
+
+/* ---------- 卡片 ---------- */
+.mb-card {{
+  background: var(--mb-white);
+  border-radius: var(--mb-radius-card);
+  padding: {THEME["card_padding"]};
+  margin-bottom: 24px;
+  box-shadow: var(--mb-shadow-card);
+  transition: transform var(--mb-dur) var(--mb-ease),
+              box-shadow var(--mb-dur) var(--mb-ease);
+  will-change: transform;
+}}
+
+.mb-card:hover {{
+  transform: translateY(-4px);
+  box-shadow: var(--mb-shadow-hover);
+}}
+
+.mb-card__title {{
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--mb-text);
+  margin: 0 0 8px;
+}}
+
+.mb-card__note {{
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--mb-muted);
+  margin-left: 8px;
+}}
+
+.mb-card__body {{ padding: 0; }}
+
+/* ---------- 按钮：全圆角、系统蓝、悬浮上移 ---------- */
+.btn {{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--mb-radius-pill);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--mb-dur) var(--mb-ease),
+              box-shadow var(--mb-dur) var(--mb-ease),
+              background-color var(--mb-dur) var(--mb-ease),
+              color var(--mb-dur) var(--mb-ease);
+}}
+
+.btn-primary {{
+  background: var(--mb-blue);
+  color: #ffffff;
+  box-shadow: var(--mb-shadow-btn);
+}}
+
+.btn-primary:hover {{
+  background: var(--mb-blue-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,113,227,0.40);
+}}
+
+.btn-primary:active {{ transform: scale(0.96); }}
+
+.btn-secondary {{
+  background: var(--mb-white);
+  color: var(--mb-blue);
+  border-color: rgba(0,113,227,0.28);
+  box-shadow: none;
+}}
+
+.btn-secondary:hover {{
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}}
+
+.btn-sm {{
+  height: 34px;
+  padding: 8px 16px;
+  font-size: 14px;
+}}
+
+.btn:disabled, .btn[disabled] {{
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}}
+
+/* ---------- 输入与下拉：灰底、12px 圆角、聚焦蓝环 ---------- */
+input[type="text"], input[type="number"], textarea {{
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: var(--mb-radius-input);
+  background: var(--mb-grey);
+  font-family: inherit;
+  font-size: 17px;
+  color: var(--mb-text);
+  outline: none;
+  transition: box-shadow var(--mb-dur) var(--mb-ease);
+}}
+
+input[type="text"]:focus, input[type="number"]:focus, textarea:focus {{
+  box-shadow: 0 0 0 2px rgba(0,113,227,0.65);
+}}
+
+.Select-control {{
+  border: none !important;
+  border-radius: var(--mb-radius-input) !important;
+  background: var(--mb-grey) !important;
+  box-shadow: none !important;
+  height: 44px !important;
+  font-size: 15px;
+}}
+
+.is-focused .Select-control,
+.Select-control:focus-within {{
+  box-shadow: 0 0 0 2px rgba(0,113,227,0.65) !important;
+}}
+
+.Select-menu-outer {{
+  border: none !important;
+  border-radius: var(--mb-radius-input) !important;
+  box-shadow: var(--mb-shadow-hover) !important;
+  overflow: hidden;
+  margin-top: 6px;
+  font-size: 15px;
+}}
+
+.Select-option.is-focused {{ background: rgba(0,113,227,0.08) !important; }}
+.Select-option.is-selected {{ background: rgba(0,113,227,0.14) !important; color: var(--mb-text) !important; }}
+.Select-value-label, .Select-placeholder {{ color: var(--mb-text) !important; }}
+
+/* 复选框：系统蓝 */
+input[type="checkbox"] {{
+  width: 18px;
+  height: 18px;
+  accent-color: var(--mb-blue);
+  cursor: pointer;
+}}
+
+/* ---------- Tab：分段控件 ---------- */
+.mb-tabs {{ border: none !important; }}
+
+.mb-tabs .tab-container {{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  background: rgba(0,0,0,0.04);
+  border-radius: var(--mb-radius-pill);
+  border: none !important;
+  margin-bottom: 28px;
+}}
+
+.mb-tabs .tab {{
+  border: none !important;
+  background: transparent !important;
+  border-radius: var(--mb-radius-pill);
+  padding: 9px 18px !important;
+  color: var(--mb-muted) !important;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background var(--mb-dur) var(--mb-ease),
+              color var(--mb-dur) var(--mb-ease),
+              box-shadow var(--mb-dur) var(--mb-ease);
+}}
+
+.mb-tabs .tab:hover {{ color: var(--mb-text) !important; }}
+
+.mb-tabs .tab--selected {{
+  background: var(--mb-white) !important;
+  color: var(--mb-text) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+}}
+
+.mb-tabs .tab--selected::after,
+.mb-tabs .tab::after {{ display: none !important; }}
+
+/* Dash 4 部分版本用 role=tab 渲染，补一组等价选择器 */
+.mb-tabs [role="tab"] {{
+  border: none !important;
+  background: transparent !important;
+  border-radius: var(--mb-radius-pill);
+  padding: 9px 18px !important;
+  color: var(--mb-muted) !important;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background var(--mb-dur) var(--mb-ease),
+              color var(--mb-dur) var(--mb-ease);
+}}
+
+.mb-tabs [role="tab"][aria-selected="true"] {{
+  background: var(--mb-white) !important;
+  color: var(--mb-text) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+}}
+
+/* Dash DataTable（页面五）跟随同一套字体与描边 */
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner table {{
+  font-family: {THEME["font"]} !important;
+  font-size: 14px !important;
+}}
+
+.dash-table-container .dash-header {{
+  background: transparent !important;
+  color: var(--mb-muted) !important;
+}}
+
+/* ---------- 表格 ---------- */
+.mb-table {{ width: 100%; border-collapse: collapse; font-size: 14px; }}
+
+.mb-table thead th {{
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--mb-muted);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  white-space: nowrap;
+}}
+
+.mb-table tbody td {{
+  padding: 12px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  color: var(--mb-text);
+  font-variant-numeric: tabular-nums;
+  vertical-align: top;
+}}
+
+.mb-table tbody tr {{ transition: background var(--mb-dur) var(--mb-ease); }}
+.mb-table tbody tr:hover {{ background: rgba(0,113,227,0.04); }}
+
+/* ---------- 提示条与标记 ---------- */
+.mb-alert {{
+  border-radius: var(--mb-radius-input);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}}
+
+.mb-alert--info {{ background: rgba(0,113,227,0.08); color: var(--mb-blue); }}
+.mb-alert--success {{ background: rgba(52,199,89,0.12); color: #1d7a3a; }}
+.mb-alert--warning {{ background: rgba(0,0,0,0.04); color: var(--mb-text); }}
+.mb-alert--danger {{ background: rgba(255,59,48,0.10); color: var(--mb-red); }}
+
+.mb-badge {{
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--mb-radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  background: rgba(0,113,227,0.08);
+  color: var(--mb-blue);
+}}
+
+/* ---------- 引导步骤 ---------- */
+.mb-step {{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  margin: 0 8px 8px 0;
+  border-radius: var(--mb-radius-pill);
+  border: 1px solid rgba(0,0,0,0.08);
+  background: var(--mb-white);
+  color: var(--mb-muted);
+  font-size: 14px;
+  transition: all var(--mb-dur) var(--mb-ease);
+}}
+
+.mb-step--done {{
+  border-color: rgba(0,113,227,0.35);
+  background: rgba(0,113,227,0.06);
+  color: var(--mb-text);
+}}
+
+/* ---------- 焦点可见性 ---------- */
+:focus-visible {{
+  outline: 2px solid var(--mb-blue);
+  outline-offset: 2px;
+  border-radius: 6px;
+}}
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar {{ width: 10px; height: 10px; }}
+::-webkit-scrollbar-thumb {{
+  background: rgba(0,0,0,0.16);
+  border-radius: 999px;
+}}
+::-webkit-scrollbar-track {{ background: transparent; }}
+
+/* ---------- 尊重减少动效 ---------- */
+@media (prefers-reduced-motion: reduce) {{
+  *, *::before, *::after {{
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }}
+  .mb-card:hover {{ transform: none; }}
+  .btn-primary:hover, .btn-secondary:hover {{ transform: none; }}
+}}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 720px) {{
+  .mb-shell {{ padding: 20px 16px 0; }}
+  .mb-card {{ padding: 24px; border-radius: 20px; }}
+  .mb-brand__sub {{ display: none; }}
+  .mb-tabs .tab {{ padding: 8px 12px !important; font-size: 13px; }}
+}}
+"""

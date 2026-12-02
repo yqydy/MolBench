@@ -26,6 +26,7 @@ from molbench.ui.pages import (
     report_page,
     space_page,
 )
+from molbench.ui.styles import GLOBAL_CSS
 
 _INDEX = """<!DOCTYPE html>
 <html lang="zh-CN">
@@ -35,27 +36,7 @@ _INDEX = """<!DOCTYPE html>
 {%favicon%}
 {%css%}
 <style>
-  html, body { margin: 0; padding: 0; background: #F4F6F9; }
-  body { font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
-         color: #1F2933; }
-  .btn { border: 1px solid transparent; border-radius: 6px; padding: 6px 14px;
-         font-size: 14px; font-family: inherit; cursor: pointer; }
-  .btn-primary { background: #2C5F8A; border-color: #2C5F8A; color: #FFFFFF; }
-  .btn-primary:hover { background: #255074; }
-  .btn-secondary { background: #FFFFFF; border-color: #B9C6D6;
-                   color: #2C5F8A; }
-  .btn-secondary:hover { background: #E8F0F7; }
-  .btn-sm { padding: 4px 10px; font-size: 12px; }
-  .badge { display: inline-block; padding: 2px 10px; border-radius: 10px;
-           font-size: 12px; font-weight: 600; }
-  .badge-secondary { background: #E5E7EB; color: #374151; }
-  .badge-success { background: #E8F5E9; color: #2E7D32; }
-  .badge-warning { background: #FFF4E0; color: #B26A00; }
-  .badge-danger { background: #FDECEA; color: #C0392B; }
-  table { border-spacing: 0; }
-  ::-webkit-scrollbar { height: 10px; width: 10px; }
-  ::-webkit-scrollbar-thumb { background: #C9D3DF; border-radius: 5px; }
-  .dash-spreadsheet-inner td { font-family: inherit; }
+__GLOBAL_CSS__
 </style>
 </head>
 <body>
@@ -98,7 +79,7 @@ def build_app(settings: AppSettings) -> dash.Dash:
             {"name": "viewport", "content": "width=device-width, initial-scale=1"}
         ],
     )
-    app.index_string = _INDEX
+    app.index_string = _INDEX.replace("__GLOBAL_CSS__", GLOBAL_CSS)
     app.layout = ui_layout.build_layout()
     app.molbench_context = context
     register_callbacks(app, context)

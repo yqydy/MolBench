@@ -14,7 +14,6 @@ from typing import Any
 from dash import Input, Output, State, html, no_update
 
 from molbench.ui.common import alert, call_cap, card, muted_style, user_message
-from molbench.ui.theme import THEME
 
 STEPS = (
     ("① 选项目", "顶栏「新建项目」或选择已有项目"),
@@ -35,22 +34,13 @@ def _samples_dir() -> Path:
 
 
 def _badge(done: bool, text: str) -> Any:
-    color = THEME["brand"] if done else "#B9C6D6"
-    mark = "✓" if done else "·"
+    """步骤胶囊：完成时蓝边浅蓝底，未完成时灰边白底。"""
     return html.Div(
         [
-            html.Span(mark, style={"fontWeight": "700", "marginRight": "6px"}),
-            html.Span(text, style={"fontSize": "13px"}),
+            html.Span("✓" if done else "·", style={"fontWeight": "600"}),
+            html.Span(text),
         ],
-        style={
-            "display": "inline-block",
-            "padding": "6px 12px",
-            "margin": "0 6px 6px 0",
-            "borderRadius": THEME["radius_sm"],
-            "border": f"1px solid {color}",
-            "color": "#1F2933" if done else "#5B6770",
-            "background": "#F2F7FB" if done else "#FFFFFF",
-        },
+        className="mb-step mb-step--done" if done else "mb-step",
     )
 
 

@@ -52,13 +52,15 @@ def _table_style() -> dict[str, Any]:
             "textOverflow": "ellipsis",
         },
         "style_header": {
-            "fontWeight": "600",
-            "background": "#F0F4F9",
-            "color": THEME["brand"],
-            "border": f"1px solid {THEME['border']}",
+            "fontWeight": "500",
+            "background": "transparent",
+            "color": THEME["muted"],
+            "border": "none",
+            "borderBottom": f"1px solid {THEME['border']}",
+            "fontSize": THEME["label_size"],
         },
         "style_data_conditional": [
-            {"if": {"row_index": "odd"}, "backgroundColor": "#FAFBFD"},
+            {"if": {"row_index": "odd"}, "backgroundColor": "rgba(0,0,0,0.02)"},
             {
                 "if": {"filter_query": '{status} = "无效"'},
                 "color": THEME["danger"],
@@ -171,7 +173,7 @@ def layout() -> html.Div:
                 [
                     html.H2(
                         "五 明细归因",
-                        style={"margin": "0 0 4px", "fontSize": THEME["title_size"]},
+                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "600", "letterSpacing": "-0.02em", "lineHeight": "1.1"},
                     ),
                     html.Div(
                         "逐行查看解析结果与无效原因；点击任意一行查看结构、属性与最近邻。",

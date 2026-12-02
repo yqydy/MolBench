@@ -108,7 +108,7 @@ def layout() -> html.Div:
                 [
                     html.H2(
                         "三 化学空间",
-                        style={"margin": "0 0 4px", "fontSize": THEME["title_size"]},
+                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "600", "letterSpacing": "-0.02em", "lineHeight": "1.1"},
                     ),
                     html.Div(
                         "先读缓存嵌入（CAP-RED-02），未命中再计算（CAP-RED-01）；"

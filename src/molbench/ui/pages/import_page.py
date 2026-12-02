@@ -128,7 +128,7 @@ def layout() -> html.Div:
                 [
                     html.H2(
                         "一 数据导入",
-                        style={"margin": "0 0 4px", "fontSize": THEME["title_size"]},
+                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "600", "letterSpacing": "-0.02em", "lineHeight": "1.1"},
                     ),
                     html.Div(
                         "先用诊断确认有效率与无效原因，再登记为数据集供后续页面使用。",

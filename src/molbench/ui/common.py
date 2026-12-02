@@ -16,12 +16,7 @@ from dash import dcc, html
 from molbench.ui.theme import (
     CATEGORICAL,
     THEME,
-    banner_style,
-    card_body_style,
-    card_header_style,
-    card_style,
     muted_style,
-    table_style,
     td_style,
     th_style,
 )
@@ -138,16 +133,16 @@ def columns(*children: Any, widths: Sequence[str] | None = None) -> html.Div:
 
 
 def card(title: str, body: Any, note: str | None = None) -> html.Div:
-    """带标题栏的内容卡片；note 显示为标题右侧的灰色说明。"""
+    """带标题的内容卡片（Apple 风：24px 圆角、32px 内边距、悬浮上移）。"""
     header = html.Div(
         [
-            html.Span(title),
-            html.Span(note or "", style={"marginLeft": "8px", "fontWeight": "400"}),
+            html.Span(title, className="mb-card__title"),
+            html.Span(note or "", className="mb-card__note"),
         ],
-        style=dict(card_header_style(), fontSize=THEME["font_size"]),
+        style={"marginBottom": "16px"},
     )
     return html.Div(
-        [header, html.Div(body, style=card_body_style())], style=card_style()
+        [header, html.Div(body, className="mb-card__body")], className="mb-card"
     )
 
 
@@ -158,34 +153,35 @@ def empty_hint(text: str = EMPTY_PAGE_HINT) -> html.Div:
 
 def alert(text: str, level: str = "danger") -> html.Div:
     """错误 / 提示横幅；文案来自 ``MBError.user_text()``。"""
-    return html.Div(str(text), style=banner_style(level))
+    return html.Div(str(text), className=f"mb-alert mb-alert--{level}")
 
 
 def banner(text: Any, level: str = "info") -> html.Div:
     """普通信息横幅，接受组件或字符串。"""
     body = text if isinstance(text, str) else html.Div(text)
-    return html.Div(body, style=banner_style(level))
+    return html.Div(body, className=f"mb-alert mb-alert--{level}")
 
 
 def badge(text: str, level: str = "primary") -> html.Span:
-    """小标签，用于状态与计数。"""
+    """小标签（胶囊）；默认系统蓝浅底，状态色只用于成功/失败。"""
     palette = {
-        "success": (THEME["success_soft"], THEME["success"]),
-        "warning": (THEME["warning_soft"], THEME["warning"]),
+        "success": (THEME["success_soft"], "#1d7a3a"),
         "danger": (THEME["danger_soft"], THEME["danger"]),
+        "warning": ("rgba(0,0,0,0.05)", THEME["text"]),
     }
-    background, color = palette.get(level, (THEME["primary_soft"], THEME["primary"]))
+    background, color = palette.get(level, ("rgba(0,113,227,0.08)", THEME["primary"]))
     return html.Span(
         text,
         style={
             "display": "inline-block",
-            "padding": "1px 8px",
+            "padding": "3px 10px",
             "marginRight": "6px",
-            "borderRadius": "10px",
+            "borderRadius": THEME["radius_pill"],
             "background": background,
             "color": color,
-            "fontSize": THEME["small_size"],
-            "fontWeight": "600",
+            "fontSize": THEME["label_size"],
+            "fontWeight": "500",
+            "letterSpacing": "0.01em",
         },
     )
 
@@ -203,15 +199,12 @@ def data_table(
     )
     body = html.Tbody(
         [
-            html.Tr(
-                [html.Td(cell, style=td_style()) for cell in row],
-                style={"background": "#FFFFFF" if index % 2 == 0 else "#FAFBFD"},
-            )
-            for index, row in enumerate(rows)
+            html.Tr([html.Td(cell, style=td_style()) for cell in row])
+            for row in rows
         ]
     )
     return html.Div(
-        html.Table([head, body], style=table_style()),
+        html.Table([head, body], className="mb-table"),
         style={"overflowX": "auto"},
     )
 

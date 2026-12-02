@@ -131,7 +131,7 @@ def layout() -> html.Div:
                 [
                     html.H2(
                         "二 指标计算",
-                        style={"margin": "0 0 4px", "fontSize": THEME["title_size"]},
+                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "600", "letterSpacing": "-0.02em", "lineHeight": "1.1"},
                     ),
                     html.Div(
                         "按可用指标清单勾选后计算；结果自动落库并生成批次号（run_id）。",

@@ -21,10 +21,8 @@ from molbench.ui.pages import (
 )
 from molbench.ui.theme import (
     THEME,
-    body_style,
     muted_style,
     page_style,
-    topbar_style,
 )
 
 APP_TITLE = "MolBench"
@@ -45,30 +43,21 @@ def topbar() -> html.Header:
     """顶栏：左侧软件名，中间项目选择，右侧自检与版本。"""
     brand = html.Div(
         [
-            html.Div(
-                APP_TITLE,
-                style={
-                    "fontSize": "20px",
-                    "fontWeight": "700",
-                    "color": THEME["brand"],
-                    "letterSpacing": "0.5px",
-                    "lineHeight": "1.2",
-                },
-            ),
-            html.Div(SOFTWARE_NAME, style=muted_style()),
+            html.Div(APP_TITLE, className="mb-brand__title"),
+            html.Div(SOFTWARE_NAME, className="mb-brand__sub"),
         ]
     )
 
     picker = html.Div(
         [
-            html.Span("项目", style=muted_style()),
+            html.Span("项目", style=dict(muted_style(), whiteSpace="nowrap")),
             dcc.Dropdown(
                 id="app-project",
                 options=[],
                 value=None,
                 placeholder="选择项目",
                 clearable=False,
-                style={"width": "240px"},
+                style={"width": "200px"},
             ),
             dcc.Input(
                 id="app-new-project",
@@ -76,17 +65,20 @@ def topbar() -> html.Header:
                 placeholder="新项目名称",
                 debounce=True,
                 style={
-                    "width": "150px",
-                    "padding": "6px 10px",
-                    "border": f"1px solid {THEME['border']}",
+                    "width": "140px",
+                    "height": "34px",
+                    "padding": "6px 12px",
+                    "border": "none",
                     "borderRadius": THEME["radius_sm"],
+                    "background": THEME["bg"],
+                    "fontSize": THEME["small_size"],
                 },
             ),
             dbc.Button(
                 "新建项目",
                 id="app-create-project",
                 color="primary",
-                size="sm",
+                className="btn btn-primary btn-sm",
                 n_clicks=0,
                 style={"whiteSpace": "nowrap"},
             ),
@@ -96,7 +88,8 @@ def topbar() -> html.Header:
             "display": "flex",
             "alignItems": "center",
             "gap": "8px",
-            "flexWrap": "wrap",
+            "flexWrap": "nowrap",
+            "minWidth": "0",
         },
     )
 
@@ -105,16 +98,16 @@ def topbar() -> html.Header:
             dbc.Badge(
                 "环境自检",
                 id="app-check",
-                color="secondary",
                 pill=True,
-                style={"marginRight": "10px"},
+                className="mb-badge",
+                style={"marginRight": "12px"},
             ),
             html.Span(id="app-version", style=muted_style()),
         ],
-        style={"display": "flex", "alignItems": "center"},
+        style={"display": "flex", "alignItems": "center", "whiteSpace": "nowrap"},
     )
 
-    return html.Header([brand, picker, status], style=topbar_style())
+    return html.Header([brand, picker, status], className="mb-nav")
 
 
 def build_layout() -> html.Div:
@@ -122,26 +115,29 @@ def build_layout() -> html.Div:
     tabs = dcc.Tabs(
         id="main-tabs",
         value=TABS[0][0],
+        className="mb-tabs",
         children=[
             dcc.Tab(
                 label=label,
                 value=value,
-                children=html.Div(_page_layout(value), style={"paddingTop": "12px"}),
+                children=html.Div(_page_layout(value), style={"paddingTop": "24px"}),
             )
             for value, label in TABS
         ],
         colors={
-            "border": THEME["border"],
+            "border": "transparent",
             "primary": THEME["primary"],
-            "background": THEME["bg"],
+            "background": "transparent",
         },
     )
 
     return html.Div(
         [
             topbar(),
-            html.Div(guide.layout(), style={"margin": "0 0 12px"}),
-            html.Div(tabs, style=body_style()),
+            html.Div(
+                [guide.layout(), tabs],
+                className="mb-shell",
+            ),
             dcc.Store(id="mb-datasets", storage_type="session", data=[]),
             dcc.Store(id="mb-refresh", data=0),
         ],

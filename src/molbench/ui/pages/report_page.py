@@ -147,7 +147,7 @@ def layout() -> html.Div:
                 [
                     html.H2(
                         "六 报告档案",
-                        style={"margin": "0 0 4px", "fontSize": THEME["title_size"]},
+                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "600", "letterSpacing": "-0.02em", "lineHeight": "1.1"},
                     ),
                     html.Div(
                         "HTML 为单文件自包含，断网可打开；Excel 与 PNG 供二次编辑。",

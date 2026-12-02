@@ -49,7 +49,7 @@ def layout() -> html.Div:
                         "数据集",
                         style={
                             "fontSize": THEME["small_size"],
-                            "fontWeight": "600",
+                            "fontWeight": "500",
                             "marginBottom": "4px",
                         },
                     ),
@@ -69,7 +69,7 @@ def layout() -> html.Div:
                         "降维方法",
                         style={
                             "fontSize": THEME["small_size"],
-                            "fontWeight": "600",
+                            "fontWeight": "500",
                             "marginBottom": "4px",
                         },
                     ),
@@ -108,7 +108,7 @@ def layout() -> html.Div:
                 [
                     html.H2(
                         "三 化学空间",
-                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "600", "letterSpacing": "-0.02em", "lineHeight": "1.1"},
+                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "500", "letterSpacing": "-0.01em", "lineHeight": "1.1"},
                     ),
                     html.Div(
                         "先读缓存嵌入（CAP-RED-02），未命中再计算（CAP-RED-01）；"
@@ -204,7 +204,7 @@ def _card_view(dataset_id: int, line_no: int, payload: dict[str, Any]) -> Any:
                             html.Div(
                                 "SMILES",
                                 style={
-                                    "fontWeight": "600",
+                                    "fontWeight": "500",
                                     "fontSize": THEME["small_size"],
                                     "color": THEME["brand"],
                                 },

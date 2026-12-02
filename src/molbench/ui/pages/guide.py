@@ -37,7 +37,7 @@ def _badge(done: bool, text: str) -> Any:
     """步骤胶囊：完成时蓝边浅蓝底，未完成时灰边白底。"""
     return html.Div(
         [
-            html.Span("✓" if done else "·", style={"fontWeight": "600"}),
+            html.Span("✓" if done else "·", style={"fontWeight": "500"}),
             html.Span(text),
         ],
         className="mb-step mb-step--done" if done else "mb-step",

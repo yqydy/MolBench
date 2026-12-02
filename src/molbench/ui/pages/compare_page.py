@@ -52,7 +52,7 @@ def layout() -> html.Div:
                         "选择批次（可多选）",
                         style={
                             "fontSize": THEME["small_size"],
-                            "fontWeight": "600",
+                            "fontWeight": "500",
                             "marginBottom": "4px",
                         },
                     ),
@@ -120,7 +120,7 @@ def layout() -> html.Div:
                 [
                     html.H2(
                         "四 多模型对比",
-                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "600", "letterSpacing": "-0.02em", "lineHeight": "1.1"},
+                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "500", "letterSpacing": "-0.01em", "lineHeight": "1.1"},
                     ),
                     html.Div(
                         "先看公平性提示，再看归一化矩阵与显著性矩阵；"
@@ -215,7 +215,7 @@ def _fairness_view(result: dict[str, Any]) -> Any:
     return banner(
         html.Div(
             [
-                html.Div("公平性提示", style={"fontWeight": "600"}),
+                html.Div("公平性提示", style={"fontWeight": "500"}),
                 html.Ul([html.Li(str(item)) for item in warnings]),
                 html.Div(detail, style={"color": THEME["muted"]}),
             ]

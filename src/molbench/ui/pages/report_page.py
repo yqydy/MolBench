@@ -40,7 +40,7 @@ def layout() -> html.Div:
                         "选择批次（可多选）",
                         style={
                             "fontSize": THEME["small_size"],
-                            "fontWeight": "600",
+                            "fontWeight": "500",
                             "marginBottom": "4px",
                         },
                     ),
@@ -61,7 +61,7 @@ def layout() -> html.Div:
                         "报告标题",
                         style={
                             "fontSize": THEME["small_size"],
-                            "fontWeight": "600",
+                            "fontWeight": "500",
                             "marginBottom": "4px",
                         },
                     ),
@@ -81,7 +81,7 @@ def layout() -> html.Div:
                         "作者 / 单位",
                         style={
                             "fontSize": THEME["small_size"],
-                            "fontWeight": "600",
+                            "fontWeight": "500",
                             "marginBottom": "4px",
                         },
                     ),
@@ -147,7 +147,7 @@ def layout() -> html.Div:
                 [
                     html.H2(
                         "六 报告档案",
-                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "600", "letterSpacing": "-0.02em", "lineHeight": "1.1"},
+                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "500", "letterSpacing": "-0.01em", "lineHeight": "1.1"},
                     ),
                     html.Div(
                         "HTML 为单文件自包含，断网可打开；Excel 与 PNG 供二次编辑。",

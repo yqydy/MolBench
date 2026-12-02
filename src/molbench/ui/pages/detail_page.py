@@ -79,7 +79,7 @@ def layout() -> html.Div:
                         "数据集",
                         style={
                             "fontSize": THEME["small_size"],
-                            "fontWeight": "600",
+                            "fontWeight": "500",
                             "marginBottom": "4px",
                         },
                     ),
@@ -99,7 +99,7 @@ def layout() -> html.Div:
                         "参考集（最近邻，可选）",
                         style={
                             "fontSize": THEME["small_size"],
-                            "fontWeight": "600",
+                            "fontWeight": "500",
                             "marginBottom": "4px",
                         },
                     ),
@@ -118,7 +118,7 @@ def layout() -> html.Div:
                         "预览行数",
                         style={
                             "fontSize": THEME["small_size"],
-                            "fontWeight": "600",
+                            "fontWeight": "500",
                             "marginBottom": "4px",
                         },
                     ),
@@ -173,7 +173,7 @@ def layout() -> html.Div:
                 [
                     html.H2(
                         "五 明细归因",
-                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "600", "letterSpacing": "-0.02em", "lineHeight": "1.1"},
+                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "500", "letterSpacing": "-0.01em", "lineHeight": "1.1"},
                     ),
                     html.Div(
                         "逐行查看解析结果与无效原因；点击任意一行查看结构、属性与最近邻。",
@@ -229,7 +229,7 @@ def _summary_view(rows: list[dict[str, Any]], total: int) -> Any:
             html.Div(
                 "无效归因",
                 style={
-                    "fontWeight": "600",
+                    "fontWeight": "500",
                     "margin": "12px 0 6px",
                     "color": THEME["brand"],
                 },
@@ -271,7 +271,7 @@ def _detail_view(
                         html.Div(
                             "SMILES",
                             style={
-                                "fontWeight": "600",
+                                "fontWeight": "500",
                                 "fontSize": THEME["small_size"],
                                 "color": THEME["brand"],
                             },
@@ -324,7 +324,7 @@ def _detail_view(
                     html.Div(
                         "有效率口径（CAP-MET-06）",
                         style={
-                            "fontWeight": "600",
+                            "fontWeight": "500",
                             "margin": "12px 0 6px",
                             "color": THEME["brand"],
                         },

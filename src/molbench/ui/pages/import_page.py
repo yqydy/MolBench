@@ -61,28 +61,38 @@ def _form_card() -> html.Div:
         [
             _field(
                 "文件路径（本机路径）",
-                html.Div(
-                    [
-                        dcc.Input(
-                            id="imp-path",
-                            type="text",
-                            debounce=True,
-                            placeholder="data/molbench/samples/model_a_good.txt",
-                            style={**input_style(), "paddingRight": "104px"},
-                        ),
-                        dcc.Upload(
-                            id="imp-upload",
-                            children=html.Span("选择文件", className="mb-upload__label"),
-                            multiple=False,
-                            max_size=100 * 1024 * 1024,
-                            className="mb-upload mb-upload--inline",
-                        ),
-                    ],
-                    className="mb-path-field",
+                dcc.Input(
+                    id="imp-path",
+                    type="text",
+                    debounce=True,
+                    placeholder="data/molbench/samples/model_a_good.txt",
+                    style=input_style(),
                 ),
             ),
-            html.Div(id="imp-upload-note", style={"marginTop": "-8px",
-                                                 "marginBottom": "16px"}),
+            html.Div(
+                [
+                    dcc.Upload(
+                        id="imp-upload",
+                        children=html.Span("选择文件", className="mb-upload__label"),
+                        multiple=False,
+                        max_size=100 * 1024 * 1024,
+                        className="mb-upload",
+                    ),
+                    html.Span(
+                        "支持 .txt / .csv，单文件 ≤ 100 MB；也可以直接粘贴本机路径",
+                        style=muted_style(),
+                    ),
+                ],
+                style={
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "10px",
+                    "marginTop": "-8px",
+                    "marginBottom": "16px",
+                    "flexWrap": "wrap",
+                },
+            ),
+            html.Div(id="imp-upload-note", style={"marginBottom": "16px"}),
             _field(
                 "SMILES 列名（可选）",
                 dcc.Input(
@@ -144,7 +154,7 @@ def layout() -> html.Div:
                 [
                     html.H2(
                         "一 数据导入",
-                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "600", "letterSpacing": "-0.02em", "lineHeight": "1.1"},
+                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "500", "letterSpacing": "-0.01em", "lineHeight": "1.1"},
                     ),
                     html.Div(
                         "先用诊断确认有效率与无效原因，再登记为数据集供后续页面使用。",
@@ -218,7 +228,7 @@ def _diagnosis_view(out: dict[str, Any]) -> Any:
             html.Div(
                 "无效归因",
                 style={
-                    "fontWeight": "600",
+                    "fontWeight": "500",
                     "marginBottom": "6px",
                     "color": THEME["brand"],
                 },
@@ -260,7 +270,7 @@ def _preview_view(registered: dict[str, Any], preview: dict[str, Any]) -> Any:
             html.Div(
                 "前 10 行预览",
                 style={
-                    "fontWeight": "600",
+                    "fontWeight": "500",
                     "margin": "12px 0 6px",
                     "color": THEME["brand"],
                 },

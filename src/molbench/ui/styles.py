@@ -40,7 +40,7 @@ html, body {{
   color: var(--mb-text);
   font-family: {THEME["font"]};
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -67,8 +67,8 @@ html, body {{
 
 .mb-brand__title {{
   font-size: 17px;
-  font-weight: 500;
-  letter-spacing: 0;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--mb-text);
   line-height: 1.2;
 }}
@@ -118,8 +118,8 @@ html, body {{
 
 .mb-card__title {{
   font-size: 24px;
-  font-weight: 500;
-  letter-spacing: 0;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   line-height: 1.15;
   color: var(--mb-text);
   margin: 0 0 8px;

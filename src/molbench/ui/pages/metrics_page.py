@@ -49,7 +49,7 @@ def layout() -> html.Div:
                         "数据集",
                         style={
                             "fontSize": THEME["small_size"],
-                            "fontWeight": "500",
+                            "fontWeight": "600",
                             "marginBottom": "4px",
                         },
                     ),
@@ -69,7 +69,7 @@ def layout() -> html.Div:
                         "参考集（可选）",
                         style={
                             "fontSize": THEME["small_size"],
-                            "fontWeight": "500",
+                            "fontWeight": "600",
                             "marginBottom": "4px",
                         },
                     ),
@@ -88,7 +88,7 @@ def layout() -> html.Div:
                         "标签",
                         style={
                             "fontSize": THEME["small_size"],
-                            "fontWeight": "500",
+                            "fontWeight": "600",
                             "marginBottom": "4px",
                         },
                     ),
@@ -126,7 +126,7 @@ def layout() -> html.Div:
                 [
                     html.H2(
                         "二 指标计算",
-                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "500", "letterSpacing": "-0.01em", "lineHeight": "1.1"},
+                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "600", "letterSpacing": "-0.02em", "lineHeight": "1.1"},
                     ),
                     html.Div(
                         "按可用指标清单勾选后计算；结果自动落库并生成批次号（run_id）。",
@@ -224,7 +224,7 @@ def _result_view(result: dict[str, Any]) -> Any:
             html.Div(
                 "跳过原因",
                 style={
-                    "fontWeight": "500",
+                    "fontWeight": "600",
                     "margin": "12px 0 6px",
                     "color": THEME["brand"],
                 },

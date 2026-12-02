@@ -50,9 +50,7 @@ THEME: dict[str, Any] = {
     "gap": "24px",
     # ---- 字体
     "font": (
-        '-apple-system, BlinkMacSystemFont, "SF Pro Display", '
-        '"Segoe UI Variable Text", "Segoe UI", "PingFang SC", '
-        '"HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", '
+        '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", '
         '"Microsoft YaHei", system-ui, sans-serif'
     ),
     "mono": 'ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace',

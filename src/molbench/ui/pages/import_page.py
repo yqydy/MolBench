@@ -154,7 +154,7 @@ def layout() -> html.Div:
                 [
                     html.H2(
                         "一 数据导入",
-                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "500", "letterSpacing": "-0.01em", "lineHeight": "1.1"},
+                        style={"margin": "0 0 8px", "fontSize": THEME["display_size"], "fontWeight": "600", "letterSpacing": "-0.02em", "lineHeight": "1.1"},
                     ),
                     html.Div(
                         "先用诊断确认有效率与无效原因，再登记为数据集供后续页面使用。",
@@ -228,7 +228,7 @@ def _diagnosis_view(out: dict[str, Any]) -> Any:
             html.Div(
                 "无效归因",
                 style={
-                    "fontWeight": "500",
+                    "fontWeight": "600",
                     "marginBottom": "6px",
                     "color": THEME["brand"],
                 },
@@ -270,7 +270,7 @@ def _preview_view(registered: dict[str, Any], preview: dict[str, Any]) -> Any:
             html.Div(
                 "前 10 行预览",
                 style={
-                    "fontWeight": "500",
+                    "fontWeight": "600",
                     "margin": "12px 0 6px",
                     "color": THEME["brand"],
                 },

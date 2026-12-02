@@ -202,16 +202,14 @@ def td_style() -> dict[str, str]:
 
 
 def input_style() -> dict[str, str]:
-    """输入控件：苹果灰底、12px 圆角、无描边、17px 字。"""
+    """输入控件的布局样式；描边/底色/聚焦由全局 CSS 统一控制。"""
     return {
         "width": "100%",
-        "padding": "12px 16px",
-        "border": "none",
+        "height": "44px",
+        "padding": "11px 16px",
         "borderRadius": THEME["radius_sm"],
-        "background": THEME["bg"],
-        "fontSize": THEME["font_size"],
+        "fontSize": "15px",
         "color": THEME["text"],
-        "outline": "none",
     }
 
 

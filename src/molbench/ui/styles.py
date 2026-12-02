@@ -183,45 +183,70 @@ html, body {{
   box-shadow: none;
 }}
 
-/* ---------- 输入与下拉：灰底、12px 圆角、聚焦蓝环 ---------- */
+/* ---------- 输入与下拉：白底发丝描边、12px 圆角、聚焦蓝环 ---------- */
 input[type="text"], input[type="number"], textarea {{
   width: 100%;
-  padding: 12px 16px;
-  border: none;
+  height: 44px;
+  padding: 11px 16px;
+  border: 1px solid rgba(0,0,0,0.12);
   border-radius: var(--mb-radius-input);
-  background: var(--mb-grey);
+  background: var(--mb-white);
   font-family: inherit;
-  font-size: 17px;
+  font-size: 15px;
   color: var(--mb-text);
   outline: none;
-  transition: box-shadow var(--mb-dur) var(--mb-ease);
+  transition: border-color var(--mb-dur) var(--mb-ease),
+              box-shadow var(--mb-dur) var(--mb-ease);
+}}
+
+input[type="text"]:hover, input[type="number"]:hover, textarea:hover {{
+  border-color: rgba(0,0,0,0.24);
 }}
 
 input[type="text"]:focus, input[type="number"]:focus, textarea:focus {{
-  box-shadow: 0 0 0 2px rgba(0,113,227,0.65);
+  border-color: var(--mb-blue);
+  box-shadow: 0 0 0 3px rgba(0,113,227,0.18);
 }}
 
+input::placeholder, textarea::placeholder {{ color: var(--mb-muted); opacity: 1; }}
+
 .Select-control {{
-  border: none !important;
+  border: 1px solid rgba(0,0,0,0.12) !important;
   border-radius: var(--mb-radius-input) !important;
-  background: var(--mb-grey) !important;
+  background: var(--mb-white) !important;
   box-shadow: none !important;
   height: 44px !important;
   font-size: 15px;
+  transition: border-color var(--mb-dur) var(--mb-ease),
+              box-shadow var(--mb-dur) var(--mb-ease);
+}}
+
+.Select-control:hover {{
+  border-color: rgba(0,0,0,0.24) !important;
 }}
 
 .is-focused .Select-control,
 .Select-control:focus-within {{
-  box-shadow: 0 0 0 2px rgba(0,113,227,0.65) !important;
+  border-color: var(--mb-blue) !important;
+  box-shadow: 0 0 0 3px rgba(0,113,227,0.18) !important;
+}}
+
+/* 去掉浏览器/组件自带的紫色聚焦环 */
+.Select input:focus,
+.Select input {{
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
 }}
 
 .Select-menu-outer {{
-  border: none !important;
+  border: 1px solid rgba(0,0,0,0.08) !important;
   border-radius: var(--mb-radius-input) !important;
   box-shadow: var(--mb-shadow-hover) !important;
   overflow: hidden;
   margin-top: 6px;
   font-size: 15px;
+  background: var(--mb-white) !important;
 }}
 
 .Select-option.is-focused {{ background: rgba(0,113,227,0.08) !important; }}
@@ -422,6 +447,13 @@ input[type="checkbox"] {{
   outline: 2px solid var(--mb-blue);
   outline-offset: 2px;
   border-radius: 6px;
+}}
+
+/* 表单控件已用蓝环表达聚焦，不再叠加外描边 */
+input:focus-visible,
+textarea:focus-visible,
+.Select-control:focus-visible {{
+  outline: none;
 }}
 
 /* ---------- 滚动条 ---------- */

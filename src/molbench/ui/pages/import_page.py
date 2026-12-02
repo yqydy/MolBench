@@ -42,14 +42,16 @@ def _field(label: str, control: Any) -> html.Div:
             html.Div(
                 label,
                 style={
-                    "marginBottom": "4px",
-                    "fontWeight": "600",
-                    "fontSize": THEME["small_size"],
+                    "marginBottom": "6px",
+                    "fontWeight": "500",
+                    "fontSize": THEME["label_size"],
+                    "letterSpacing": "0.01em",
+                    "color": THEME["muted"],
                 },
             ),
             control,
         ],
-        style={"marginBottom": "12px"},
+        style={"marginBottom": "16px"},
     )
 
 

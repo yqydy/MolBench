@@ -27,7 +27,7 @@ from molbench.ui.common import (
     pick,
     user_message,
 )
-from molbench.ui.theme import THEME, muted_style
+from molbench.ui.theme import THEME, input_style, muted_style
 
 #: 默认勾选的指标（其余可手动追加，避免一上来就全量计算）
 DEFAULT_KEYS: tuple[str, ...] = (
@@ -97,12 +97,7 @@ def layout() -> html.Div:
                         type="text",
                         debounce=True,
                         placeholder="例如 model_a",
-                        style={
-                            "width": "100%",
-                            "padding": "6px 10px",
-                            "border": f"1px solid {THEME['border']}",
-                            "borderRadius": THEME["radius_sm"],
-                        },
+                        style=input_style(),
                     ),
                 ],
                 style={"flex": "0 1 180px", "minWidth": "160px"},

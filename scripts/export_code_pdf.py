@@ -36,7 +36,7 @@ ORDER = [
     "capabilities/imp.py", "capabilities/metric.py", "capabilities/space.py",
     "capabilities/compare.py", "capabilities/report.py",
     "services/store.py", "services/cache.py", "services/jobs.py", "services/resolver.py",
-    "ui/theme.py", "ui/common.py", "ui/layout.py",
+    "ui/theme.py", "ui/styles.py", "ui/common.py", "ui/layout.py",
     "ui/pages/guide.py",
     "ui/pages/import_page.py", "ui/pages/metrics_page.py", "ui/pages/space_page.py",
     "ui/pages/compare_page.py", "ui/pages/detail_page.py", "ui/pages/report_page.py",

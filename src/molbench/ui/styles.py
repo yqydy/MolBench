@@ -197,15 +197,22 @@ html, body {{
 }}
 
 /* ---------- 输入与下拉：白底发丝描边、12px 圆角、聚焦蓝环 ---------- */
-input[type="text"], input[type="number"], textarea {{
+/* 关掉 Chromium 的原生外观，否则会在 CSS 边框里再画一圈内嵌输入框 */
+input[type="text"], input[type="number"], input[type="search"],
+input[type="email"], input[type="password"], textarea {{
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
   height: 44px;
   padding: 11px 16px;
   border: 1px solid rgba(0,0,0,0.12);
   border-radius: var(--mb-radius-input);
   background: var(--mb-white);
+  background-clip: padding-box;
+  box-shadow: none;
   font-family: inherit;
   font-size: 15px;
+  line-height: 20px;
   color: var(--mb-text);
   outline: none;
   transition: border-color var(--mb-dur) var(--mb-ease),
@@ -219,6 +226,12 @@ input[type="text"]:hover, input[type="number"]:hover, textarea:hover {{
 input[type="text"]:focus, input[type="number"]:focus, textarea:focus {{
   border-color: var(--mb-blue);
   box-shadow: 0 0 0 3px rgba(0,113,227,0.18);
+}}
+
+/* 复选框保留原生外观，否则会丢掉勾选图形 */
+input[type="checkbox"], input[type="radio"] {{
+  -webkit-appearance: auto;
+  appearance: auto;
 }}
 
 input::placeholder, textarea::placeholder {{ color: var(--mb-muted); opacity: 1; }}
@@ -356,6 +369,18 @@ input[type="checkbox"] {{
 .dash-table-container .dash-header {{
   background: transparent !important;
   color: var(--mb-muted) !important;
+}}
+
+/* ---------- 文件选择 ---------- */
+.mb-upload {{
+  display: inline-flex;
+  align-items: center;
+}}
+
+.mb-upload .btn {{ cursor: pointer; }}
+.mb-upload:hover .btn-secondary {{
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
 }}
 
 /* ---------- 表格 ---------- */

@@ -19,6 +19,7 @@ CAP-IMP-04,登记数据集,1.0.0,db,0,TC-IMP-04-A;TC-IMP-04-B
 CAP-IMP-05,生成预览,1.0.0,none,1,TC-IMP-05-A
 CAP-IMP-06,另存子集,1.0.0,db,0,TC-IMP-06-A
 CAP-IMP-07,列数据集,1.0.0,none,1,TC-IMP-07-A
+CAP-IMP-08,保存上传文件,1.0.0,file,0,TC-IMP-08-A
 CAP-JOB-01,提交任务,1.0.0,db,0,TC-JOB-01-A
 CAP-JOB-02,查询进度,1.0.0,none,1,TC-JOB-02-A
 CAP-JOB-03,取消任务,1.0.0,db,0,TC-JOB-03-A

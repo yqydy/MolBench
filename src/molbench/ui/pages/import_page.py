@@ -56,9 +56,36 @@ def _field(label: str, control: Any) -> html.Div:
 
 
 def _form_card() -> html.Div:
-    """左侧表单卡片：路径、列名、角色、标签与两个动作按钮。"""
+    """左侧表单卡片：选择文件、路径、列名、角色、标签与两个动作按钮。"""
     body = html.Div(
         [
+            html.Div(
+                [
+                    dcc.Upload(
+                        id="imp-upload",
+                        children=html.Button(
+                            "选择本机文件…",
+                            className="btn btn-secondary",
+                            type="button",
+                        ),
+                        multiple=False,
+                        max_size=100 * 1024 * 1024,
+                        className="mb-upload",
+                    ),
+                    html.Span(
+                        "选完后会自动填入下方路径，也可以直接粘贴本机路径",
+                        style=muted_style(),
+                    ),
+                ],
+                style={
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "marginBottom": "12px",
+                    "flexWrap": "wrap",
+                },
+            ),
+            html.Div(id="imp-upload-note", style={"marginBottom": "12px"}),
             _field(
                 "文件路径（本机路径）",
                 dcc.Input(
@@ -257,7 +284,32 @@ def _preview_view(registered: dict[str, Any], preview: dict[str, Any]) -> Any:
 
 
 def register(app: Any, ctx: Any) -> None:
-    """注册页面一的两个回调（诊断、登记）。"""
+    """注册页面一的三个回调（上传、诊断、登记）。"""
+
+    @app.callback(
+        Output("imp-path", "value"),
+        Output("imp-upload-note", "children"),
+        Input("imp-upload", "contents"),
+        State("imp-upload", "filename"),
+        prevent_initial_call=True,
+    )
+    def _on_upload(contents: str | None, filename: str | None) -> tuple[Any, Any]:
+        """浏览器选中文件后：落到 data 目录，并把路径回填到输入框。"""
+        if not contents:
+            return no_update, no_update
+        try:
+            saved = call_cap(
+                ctx,
+                "CAP-IMP-08",
+                {"filename": filename or "upload.txt", "content": contents},
+            )
+        except Exception as exc:  # noqa: BLE001
+            return no_update, alert(user_message(exc))
+        size_kb = max(1, int(saved["size"]) // 1024)
+        return saved["path"], banner(
+            f"已接收 {saved['filename']}（{size_kb} KB），路径已填入，点「诊断文件」继续。",
+            "success",
+        )
 
     @app.callback(
         Output("imp-status", "children"),

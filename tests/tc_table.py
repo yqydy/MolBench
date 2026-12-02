@@ -25,6 +25,7 @@ TC_TABLE: dict[str, tuple[str, ...]] = {
     "CAP-IMP-05": ("TC-IMP-05-A",),
     "CAP-IMP-06": ("TC-IMP-06-A",),
     "CAP-IMP-07": ("TC-IMP-07-A",),
+    "CAP-IMP-08": ("TC-IMP-08-A",),
     "CAP-JOB-01": ("TC-JOB-01-A",),
     "CAP-JOB-02": ("TC-JOB-02-A",),
     "CAP-JOB-03": ("TC-JOB-03-A",),

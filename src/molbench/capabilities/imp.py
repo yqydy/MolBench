@@ -5,7 +5,10 @@
 
 from __future__ import annotations
 
+import base64
 import csv
+import re
+from datetime import datetime
 from pathlib import Path
 
 from pydantic import BaseModel, Field
@@ -88,6 +91,17 @@ class SubsetReq(BaseModel):
     dataset_id: int
     indices: list[int]
     label: str = "subset"
+
+
+class UploadReq(BaseModel):
+    filename: str = Field(default="upload.txt", max_length=200)
+    content: str = Field(description="data URI 或纯 base64")
+
+
+class UploadOut(BaseModel):
+    path: str
+    filename: str
+    size: int
 
 
 class ListDatasetsReq(BaseModel):
@@ -316,6 +330,46 @@ class PreviewDataset:
             for r in report.records[: req.limit]
         ]
         return PreviewOut(rows=rows, total=report.total)
+
+
+class SaveUpload:
+    SPEC = CapabilitySpec(
+        id="CAP-IMP-08",
+        name="保存上传文件",
+        version="1.0.0",
+        input_model=UploadReq,
+        output_model=UploadOut,
+        error_codes=(str(ErrorCode.FILE_TOO_LARGE), str(ErrorCode.IO_NOT_WRITABLE)),
+        side_effects="file",
+        idempotent=False,
+        test_ids=("TC-IMP-08-A",),
+    )
+
+    def run(self, req: UploadReq, ctx: CapContext) -> UploadOut:
+        payload = req.content.split(",", 1)[-1] if req.content.startswith("data:") else req.content
+        try:
+            data = base64.b64decode(payload, validate=False)
+        except Exception as exc:  # noqa: BLE001
+            raise MBError(ErrorCode.INVALID_INPUT, "上传内容无法解码", detail=str(exc)) from exc
+        if len(data) > int(ctx.settings.max_upload_bytes):
+            raise MBError(
+                ErrorCode.FILE_TOO_LARGE,
+                f"文件 {len(data) / 1024 / 1024:.1f} MB 超过 "
+                f"{ctx.settings.max_upload_mb} MB 上限",
+            )
+        raw_name = Path(req.filename or "upload.txt").name
+        safe = re.sub(r"[^\w.\-]", "_", raw_name).strip("._") or "upload.txt"
+        out_dir = Path(ctx.settings.home) / "uploads"
+        try:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+            path = out_dir / f"{stamp}_{safe}"
+            path.write_bytes(data)
+        except OSError as exc:
+            raise MBError(
+                ErrorCode.IO_NOT_WRITABLE, f"无法保存上传文件：{safe}", detail=str(exc)
+            ) from exc
+        return UploadOut(path=str(path), filename=safe, size=len(data))
 
 
 class ListDatasets:

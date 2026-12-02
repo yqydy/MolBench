@@ -202,15 +202,8 @@ def td_style() -> dict[str, str]:
 
 
 def input_style() -> dict[str, str]:
-    """输入控件的布局样式；描边/底色/聚焦由全局 CSS 统一控制。"""
-    return {
-        "width": "100%",
-        "height": "44px",
-        "padding": "11px 16px",
-        "borderRadius": THEME["radius_sm"],
-        "fontSize": "15px",
-        "color": THEME["text"],
-    }
+    """输入控件只给宽度，其余（高度/内边距/描边/圆角/字号）全部交给全局 CSS。"""
+    return {"width": "100%"}
 
 
 def banner_style(level: str = "info") -> dict[str, str]:

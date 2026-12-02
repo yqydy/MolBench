@@ -14,7 +14,7 @@ from tc_table import TC_TABLE
 def test_table_matches_registry() -> None:
     registry = build_capability_registry()
     assert set(registry.ids()) == set(TC_TABLE), "能力清单与对照表不一致"
-    assert len(TC_TABLE) == 46
+    assert len(TC_TABLE) == 47
 
 
 def test_every_capability_has_test_ids() -> None:

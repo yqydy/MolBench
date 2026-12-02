@@ -200,6 +200,7 @@ def test_all_capabilities_invoke(app: AppContext, files) -> None:
         "CAP-IMP-05": {"dataset_id": gen},
         "CAP-IMP-06": {"dataset_id": gen, "indices": [1, 2], "label": "sub"},
         "CAP-IMP-07": {"project_id": project},
+        "CAP-IMP-08": {"filename": "x.txt", "content": "data:text/plain;base64,Q0NP"},
         "CAP-STD-01": {"smiles": "CCO"},
         "CAP-STD-02": {"smiles": ["CCO", "c1ccccc1"]},
         "CAP-STD-03": {},
@@ -264,4 +265,4 @@ def test_all_capabilities_invoke(app: AppContext, files) -> None:
         called.add(cap_id)
 
     assert not failures, "能力调用失败：\n" + json.dumps(failures, ensure_ascii=False, indent=2)
-    assert len(called) == 46, f"仅覆盖 {len(called)}/46 项能力"
+    assert len(called) == 47, f"仅覆盖 {len(called)}/47 项能力"

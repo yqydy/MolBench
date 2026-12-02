@@ -254,16 +254,19 @@ input[type="checkbox"] {{
   border: none !important;
   background: transparent !important;
   border-radius: var(--mb-radius-pill);
-  padding: 9px 18px !important;
-  color: var(--mb-muted) !important;
-  font-size: 14px;
+  padding: 10px 20px !important;
+  color: #48484a !important;
+  font-size: 15px;
   font-weight: 500;
   transition: background var(--mb-dur) var(--mb-ease),
               color var(--mb-dur) var(--mb-ease),
               box-shadow var(--mb-dur) var(--mb-ease);
 }}
 
-.mb-tabs .tab:hover {{ color: var(--mb-text) !important; }}
+.mb-tabs .tab:hover {{
+  color: var(--mb-text) !important;
+  background: rgba(0,0,0,0.04) !important;
+}}
 
 .mb-tabs .tab--selected {{
   background: var(--mb-white) !important;
@@ -279,9 +282,9 @@ input[type="checkbox"] {{
   border: none !important;
   background: transparent !important;
   border-radius: var(--mb-radius-pill);
-  padding: 9px 18px !important;
-  color: var(--mb-muted) !important;
-  font-size: 14px;
+  padding: 10px 20px !important;
+  color: #48484a !important;
+  font-size: 15px;
   font-weight: 500;
   transition: background var(--mb-dur) var(--mb-ease),
               color var(--mb-dur) var(--mb-ease);
@@ -355,6 +358,45 @@ input[type="checkbox"] {{
 }}
 
 /* ---------- 引导步骤 ---------- */
+.mb-guide {{
+  padding: 22px 32px;
+}}
+
+.mb-guide:hover {{
+  transform: none;
+  box-shadow: var(--mb-shadow-card);
+}}
+
+.mb-guide__summary {{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  outline: none;
+}}
+
+.mb-guide__summary::-webkit-details-marker {{ display: none; }}
+.mb-guide__summary::marker {{ content: ""; }}
+
+.mb-guide__hint {{
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--mb-muted);
+  letter-spacing: 0.01em;
+}}
+
+.mb-guide__chevron {{
+  color: var(--mb-muted);
+  font-size: 14px;
+  line-height: 1;
+  transition: transform var(--mb-dur) var(--mb-ease);
+}}
+
+.mb-guide[open] .mb-guide__chevron {{ transform: rotate(180deg); }}
+.mb-guide[open] .mb-guide__hint {{ display: none; }}
+.mb-guide[open] .mb-guide__summary {{ margin-bottom: 20px; }}
+
 .mb-step {{
   display: inline-flex;
   align-items: center;

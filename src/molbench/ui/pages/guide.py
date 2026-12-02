@@ -13,7 +13,7 @@ from typing import Any
 
 from dash import Input, Output, State, html, no_update
 
-from molbench.ui.common import alert, call_cap, card, muted_style, user_message
+from molbench.ui.common import alert, call_cap, muted_style, user_message
 
 STEPS = (
     ("① 选项目", "顶栏「新建项目」或选择已有项目"),
@@ -45,30 +45,52 @@ def _badge(done: bool, text: str) -> Any:
 
 
 def layout() -> Any:
-    return card(
-        "上手引导",
-        html.Div(
-            [
-                html.Div(id="guide-steps", children=[_badge(False, s[0]) for s in STEPS],
-                         style={"marginBottom": "6px"}),
-                html.Div(
-                    " ｜ ".join(f"{s[0]} {s[1]}" for s in STEPS),
-                    style={**muted_style(), "marginBottom": "10px", "lineHeight": "1.8"},
-                ),
-                html.Button(
-                    "一键准备示例数据",
-                    id="guide-run",
-                    n_clicks=0,
-                    className="btn btn-primary",
-                ),
-                html.Span(
-                    "（自动建项目、导入 2 个示例文件并算一遍指标）",
-                    style={**muted_style(), "marginLeft": "10px"},
-                ),
-                html.Div(id="guide-status", style={"marginTop": "10px"}),
-            ]
-        ),
-        note="GUIDE",
+    """引导卡片：默认收起，只露一行标题，点开才展开步骤与一键按钮。"""
+    body = html.Div(
+        [
+            html.Div(
+                id="guide-steps",
+                children=[_badge(False, s[0]) for s in STEPS],
+                style={"marginBottom": "8px"},
+            ),
+            html.Div(
+                " ｜ ".join(f"{s[0]} {s[1]}" for s in STEPS),
+                style={**muted_style(), "marginBottom": "16px", "lineHeight": "1.8"},
+            ),
+            html.Div(
+                [
+                    html.Button(
+                        "一键准备示例数据",
+                        id="guide-run",
+                        n_clicks=0,
+                        className="btn btn-primary",
+                    ),
+                    html.Span(
+                        "（自动建项目、导入 2 个示例文件并算一遍指标）",
+                        style={**muted_style(), "marginLeft": "12px"},
+                    ),
+                ],
+                style={"display": "flex", "alignItems": "center", "flexWrap": "wrap",
+                       "gap": "8px"},
+            ),
+            html.Div(id="guide-status", style={"marginTop": "12px"}),
+        ]
+    )
+    return html.Details(
+        [
+            html.Summary(
+                [
+                    html.Span("上手引导", className="mb-card__title"),
+                    html.Span("GUIDE", className="mb-card__note"),
+                    html.Span("展开", className="mb-guide__hint"),
+                    html.Span("⌄", className="mb-guide__chevron"),
+                ],
+                className="mb-guide__summary",
+            ),
+            body,
+        ],
+        className="mb-card mb-guide",
+        open=False,
     )
 
 

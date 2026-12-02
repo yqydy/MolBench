@@ -1,0 +1,32 @@
+# 虚拟环境与运行产物
+.venv/
+runtime/
+output/
+*.egg-info/
+dist/
+build/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.pytest-tmp/
+.ruff_cache/
+.import_linter_cache/
+.coverage
+.coverage.*
+
+# pytest 在受限环境下产生的临时目录
+pytest-cache-files-*/
+
+# 本地校验残留
+.verify-home/
+.piptmp/
+.audit-home*
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+.DS_Store

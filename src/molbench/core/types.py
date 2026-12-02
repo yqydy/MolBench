@@ -1,0 +1,144 @@
+"""跨层传输的不可变数据对象。
+
+约束（见 02 §2.4 与评审 R-03）：本模块不得导入 rdkit 或 dash；``Record`` 不持有
+RDKit 分子对象，需要分子时由 ``MolResolver`` 用 ``(dataset_id, line_no)`` 重建。
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from enum import StrEnum
+from pathlib import Path
+from typing import Any, ClassVar, Literal
+
+ProgressFn = Callable[[str, float], None]
+
+
+def noop_progress(stage: str, frac: float) -> None:  # pragma: no cover - 默认值
+    """默认进度回调：什么都不做。"""
+
+
+class DatasetRole(StrEnum):
+    GENERATED = "generated"
+    REFERENCE = "reference"
+
+
+class Stage(StrEnum):
+    """指标计算的五个阶段（02 §3.4）。"""
+
+    PARSE = "S0_parse"
+    FINGERPRINT = "S1_fingerprint"
+    BASIC = "S2_basic"
+    SIMILARITY = "S3_similarity"
+    FCD = "S4_fcd"
+
+
+@dataclass(frozen=True, slots=True)
+class Record:
+    """一行输入的解析结果，轻量且可序列化。"""
+
+    line_no: int
+    raw: str
+    smiles: str | None
+    ok: bool
+    error: str | None = None
+    detail: str | None = None
+    dataset_id: int = 0
+
+
+@dataclass(frozen=True, slots=True)
+class Dataset:
+    """已登记的数据集元信息，不含分子对象。"""
+
+    dataset_id: int
+    project_id: int
+    role: DatasetRole
+    label: str
+    path: Path
+    sha256: str
+    n_total: int
+    n_valid: int
+    n_unique: int
+    encoding: str
+    pipeline_id: str
+
+
+@dataclass(frozen=True, slots=True)
+class Diagnosis:
+    """导入诊断结果。"""
+
+    n_total: int
+    n_valid: int
+    n_unique: int
+    n_blank: int
+    error_hist: dict[str, int]
+    dup_within: int
+    samples: dict[str, tuple[Record, ...]] = field(default_factory=dict)
+
+    @property
+    def validity(self) -> float:
+        return self.n_valid / self.n_total if self.n_total else 0.0
+
+    @property
+    def uniqueness(self) -> float:
+        return self.n_unique / self.n_valid if self.n_valid else 0.0
+
+
+@dataclass(frozen=True, slots=True)
+class MetricValue:
+    """单个指标的取值与区间。value 为 None 表示不可计算，note 说明原因。"""
+
+    key: str
+    version: str = "1.0.0"
+    value: float | None = None
+    ci: tuple[float, float] | None = None
+    n_eff: int = 0
+    note: str | None = None
+
+    @property
+    def ok(self) -> bool:
+        return self.value is not None
+
+
+@dataclass(frozen=True, slots=True)
+class MetricSpec:
+    """指标口径契约（01 §5.1），注册表启动时校验完整性。"""
+
+    key: str
+    name_zh: str
+    name_en: str
+    formula: str
+    denominator: str
+    requires: frozenset[str]
+    params: dict[str, Any] = field(default_factory=dict)
+    direction: Literal["higher", "lower"] = "higher"
+    version: str = "1.0.0"
+    refs: tuple[str, ...] = ()
+    default_on: bool = True
+
+    REQUIRED_FIELDS: ClassVar[tuple[str, ...]] = (
+        "key",
+        "name_zh",
+        "formula",
+        "denominator",
+        "requires",
+        "direction",
+        "version",
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class CapabilitySpec:
+    """原子能力契约（04 §2.3）。"""
+
+    id: str
+    name: str
+    version: str
+    input_model: type
+    output_model: type
+    preconditions: tuple[str, ...] = ()
+    error_codes: tuple[str, ...] = ()
+    side_effects: Literal["none", "cache", "db", "file"] = "none"
+    idempotent: bool = True
+    test_ids: tuple[str, ...] = ()

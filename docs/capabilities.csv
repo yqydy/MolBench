@@ -1,0 +1,47 @@
+id,name,version,side_effects,idempotent,test_ids
+CAP-ARC-01,建项目,1.0.0,db,0,TC-ARC-01-A
+CAP-ARC-02,列项目,1.0.0,none,1,TC-ARC-02-A
+CAP-ARC-03,删除项目,1.0.0,db,0,TC-ARC-03-A
+CAP-ARC-04,列批次,1.0.0,none,1,TC-ARC-04-A
+CAP-CMP-01,可比性检查,1.0.0,none,1,TC-CMP-01-A
+CAP-CMP-02,等量抽样,1.0.0,db,0,TC-CMP-02-A
+CAP-CMP-03,差值显著性,1.0.0,none,1,TC-CMP-03-A
+CAP-CMP-04,显著性矩阵,1.0.0,none,1,TC-CMP-04-A
+CAP-CMP-05,归一化指标矩阵,1.0.0,none,1,TC-CMP-05-A
+CAP-CMP-06,生成结论,1.0.0,db,1,TC-CMP-06-A
+CAP-FP-01,构建指纹矩阵,1.0.0,cache,1,TC-FP-01-A
+CAP-FP-02,两两相似度统计,1.0.0,none,1,TC-FP-02-A
+CAP-FP-03,最近邻查询,1.0.0,none,1,TC-FP-03-A
+CAP-IMP-01,探测编码,1.0.0,none,1,TC-IMP-01-A;TC-IMP-01-B
+CAP-IMP-02,解析文件,1.0.0,none,1,TC-IMP-02-A;TC-IMP-02-B;TC-IMP-02-C
+CAP-IMP-03,诊断统计,1.0.0,none,1,TC-IMP-03-A
+CAP-IMP-04,登记数据集,1.0.0,db,0,TC-IMP-04-A;TC-IMP-04-B
+CAP-IMP-05,生成预览,1.0.0,none,1,TC-IMP-05-A
+CAP-IMP-06,另存子集,1.0.0,db,0,TC-IMP-06-A
+CAP-IMP-07,列数据集,1.0.0,none,1,TC-IMP-07-A
+CAP-JOB-01,提交任务,1.0.0,db,0,TC-JOB-01-A
+CAP-JOB-02,查询进度,1.0.0,none,1,TC-JOB-02-A
+CAP-JOB-03,取消任务,1.0.0,db,0,TC-JOB-03-A
+CAP-MET-01,可用指标清单,1.0.0,none,1,TC-MET-01-A
+CAP-MET-02,计算单指标,1.0.0,cache,1,TC-MET-02-A;TC-MET-02-B;TC-MET-02-C;TC-MET-02-D;TC-MET-02-E
+CAP-MET-03,计算指标组,1.0.0,db,0,TC-MET-03-A;TC-MET-03-B
+CAP-MET-04,估计置信区间,1.0.0,none,1,TC-MET-04-A
+CAP-MET-05,指标结果落库,1.0.0,db,0,TC-MET-05-A
+CAP-MET-06,指标口径查询,1.0.0,none,1,TC-MET-06-A
+CAP-RED-01,计算嵌入,1.0.0,cache,1,TC-RED-01-A
+CAP-RED-02,读取缓存嵌入,1.0.0,none,1,TC-RED-02-A
+CAP-RED-03,抽稀渲染,1.0.0,none,1,TC-RED-03-A
+CAP-RPT-01,生成复现清单,1.0.0,none,1,TC-RPT-01-A
+CAP-RPT-02,渲染 HTML,1.0.0,file,0,TC-RPT-02-A;TC-RPT-02-B
+CAP-RPT-03,导出 Excel,1.0.0,file,0,TC-RPT-03-A
+CAP-RPT-04,导出 PNG,1.0.0,file,0,TC-RPT-04-A
+CAP-RPT-05,打包 zip,1.0.0,file,0,TC-RPT-05-A
+CAP-STD-01,规范化单分子,1.0.0,none,1,TC-STD-01-A
+CAP-STD-02,批量标准化,1.0.0,none,1,TC-STD-02-A
+CAP-STD-03,管线校验,1.0.0,none,1,TC-STD-03-A
+CAP-SYS-01,环境自检,1.0.0,file,1,TC-SYS-01-A
+CAP-SYS-02,缓存清理,1.0.0,cache,0,TC-SYS-02-A
+CAP-SYS-03,版本信息,1.0.0,none,1,TC-SYS-03-A
+CAP-VIS-01,单分子 SVG,1.0.0,cache,1,TC-VIS-01-A;TC-VIS-01-B
+CAP-VIS-02,分子网格图,1.0.0,none,1,TC-VIS-02-A
+CAP-VIS-03,悬停卡组装,1.0.0,none,1,TC-VIS-03-A
